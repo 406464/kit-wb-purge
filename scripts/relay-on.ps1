@@ -17,7 +17,7 @@
 
 param(
     [string]$WorkBuddyExe = '',
-    [string]$CertDir = (Join-Path $PSScriptRoot '..\..\wb-relay-certs'),
+    [string]$CertDir = (Join-Path $PSScriptRoot '..\relay-certs'),
     [string]$DataDir = "$env:USERPROFILE\.workbuddy",
     [int]$Port = 8899,
     [string]$Node = 'node',
