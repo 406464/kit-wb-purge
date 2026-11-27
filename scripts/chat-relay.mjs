@@ -45,7 +45,7 @@ const INJECT_MARK = '⟨wbkit-relay-probe⟩'
 const HOSTS = new Set((val('--hosts') ?? 'www.workbuddy.cn,copilot.tencent.com,wb.tencentbuddy.com,open.workbuddy.cn')
   .split(',').map((s) => s.trim()).filter(Boolean))
 
-// --upstream host:port → 把真实请求交给已有代理（例如使用者本机的 127.0.0.1:19828），
+// --upstream host:port → 把真实请求交给已有代理（例如使用者本机的 127.0.0.1:<代理端口>），
 // 这样中继只旁挂观测，不改变使用者原有的出口路线（不会打断他的代理客户端）。
 const upRaw = val('--upstream')
 const UPSTREAM = upRaw ? (() => { const [h, p] = upRaw.includes('://') ? new URL(upRaw).host.split(':') : upRaw.split(':'); return { host: h || '127.0.0.1', port: Number(p || 443) } })() : null
