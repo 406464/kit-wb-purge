@@ -3,8 +3,9 @@
 ## 署名
 
 代码与文档署名：406464 — 大肥鱼 @ DeepSeek Harness（License: MIT）。
-署名只出现在注释与元数据（源码文件头、package.json.author、LICENSE、本文件、
-README/docs 落款、profiles/*.json._signature）。词库正文与将被注入模型的文本里不放署名。
+署名只出现在注释与元数据（源码文件头、package.json 的 author、LICENSE、本文件、
+profiles/*.json._signature）。README 与 docs 属介绍页，**不留署名**；词库正文与将被
+注入模型的文本里也不放署名（那会改变内容与哈希）。
 
 ## 词库另算
 

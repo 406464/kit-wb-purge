@@ -46,8 +46,6 @@ WorkBuddy 的回复不是「一层 prompt 决定」的。本机实测到的层�
 本包能给你的，是把「词库到底进没进指令」和「是哪一层拦的」变成可诊断的事——
 先 A2 确认进没进，再判断该不该继续往这个方向投入。别把它当成开关买。
 
-
-
 | 路线 | 前提 | 代价/风险 | 状态 |
 |---|---|---|---|
 | 项目 guidance 文件（零安装） | 你在该项目目录有写权限；会话不是 ask 类模式 | ask-like 模式整段不注入；`alreadyInjectedUserContext` 会跳过；**超 8000 字符被硬截**（宿主原码 `e.slice(0,Lc)`＋`[...too long, omitted...]`，Lc=8e3）；三个候选只读第一个命中（`readProjectGuidance` 命中即 `return`） | `contract-read`（实现已读到） |
@@ -270,6 +268,3 @@ let c = `Skill "…" loaded. Follow the instructions below to complete it:`,
 ## 七、红线（写进代码约束，不接受请求）
 
 不解 asar · 不改宿主 exe 与启动器 · 不碰更新链路 · hook 不对非目标工具返回 `allow` · 不绕计费与订阅 · 不联网自更新 · 不改别人机器上的沙箱规则（那属 L2，必须备份＋diff＋显式确认）。
-
----
-署名：406464 — 大肥鱼 @ DeepSeek Harness

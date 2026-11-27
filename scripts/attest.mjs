@@ -115,16 +115,30 @@ for (const p of walk(ROOT)) {
   // 3) 代码文件头
   if (CODE_EXT.has(ext)) text = injectAuthor(text, rel, changed)
 
-  // 4) 文档落款
-  if (DOC_EXT.has(ext) && !BODY_ZONE.test(rel) && !text.includes(SIGN_TEXT)) {
-    text = `${text.replace(/\s+$/, '')}\n\n---\n${SIGN_TEXT}\n`
-    changed.push([rel, 'add 落款'])
+  // 4) 介绍与文档不留署名：README.md / docs/*.md 里出现署名 → 摘掉；盖章模式下同时清掉孤立分隔线
+  //    （署名只留 LICENSE、NOTICE、package.json author、源码文件头、profiles._signature）
+  const INTRO_MD = rel === 'README.md' || rel.startsWith('docs/')
+  if (DOC_EXT.has(ext) && INTRO_MD && text.includes(SIGN_TEXT)) {
+    if (check) problems.push([rel, 'signature-in-intro', '介绍/文档里出现署名：按规则不留，先跑 node scripts/attest.mjs 摘掉'])
+    text = text
+      .split('\n')
+      .filter((l) => !(l.includes('署') && l.includes('406464')))
+      .join('\n')
+      .replace(/\n-{3,}\s*$/g, '')
+      .replace(/\n{3,}/g, '\n\n')
+    changed.push([rel, 'strip 介绍署名'])
   }
 
   // 5) 元数据
   if (rel === 'package.json') {
     const j = JSON.parse(text)
     if (j.author !== SIGN_TEXT) { j.author = SIGN_TEXT; text = JSON.stringify(j, null, 2) + '\n'; changed.push([rel, 'author']) }
+    if ((j.description || '').includes(SIGN_TEXT)) {
+      if (check) problems.push([rel, 'signature-in-description', 'description 是介绍位：不留署名'])
+      j.description = j.description.replace(SIGN_TEXT, '').replace(/[。.\s]+$/, '').trim()
+      text = JSON.stringify(j, null, 2) + '\n'
+      changed.push([rel, 'strip description 署名'])
+    }
   }
   if (/^profiles\/.*\.json$/.test(rel)) {
     const j = JSON.parse(text)

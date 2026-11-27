@@ -164,6 +164,3 @@ skill/ · agents/ · experts/   可装载模板（成年向内容，见第 9 节
 - **许可。** 代码 MIT（见 `LICENSE`）；词库另算（见 `NOTICE`）。发给别人时**连同 `docs/CAPABILITY.md` 一起给**，不要只给压缩包。
 
 **Provided as-is with no warranty.** PASS/PENDING speak about loading and configuration only — never about model compliance or cloud moderation. Unverified items are known gaps, not capabilities. Read-only is the default; the disk- and network-touching tools run only when you invoke them knowingly, and never against someone else's machine. This project is **not affiliated with, authorized by, or endorsed by** WorkBuddy or its vendor; it reads only files that application wrote on the user's own machine and uses its public plugin/marketplace conventions. Compliance with that product's Terms of Service and your local rules is the user's own judgement and responsibility. Adult-fiction components are for adults only (see §9). Code is MIT; word packs are separate (see `NOTICE`). When sharing this, share `docs/CAPABILITY.md` with it — never the archive alone.
-
----
-署名：406464 — 大肥鱼 @ DeepSeek Harness
