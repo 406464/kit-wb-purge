@@ -66,6 +66,9 @@ function walk(dir) {
     const rel = path.relative(ROOT, fp).split(path.sep).join('/')
     if (ent.isDirectory()) {
       if (ent.name === 'dist' || rel.startsWith('dist/')) continue
+      // 包根的 .git / node_modules 本来就不被 pack 复制（copy 层已跳过），它们只是本地开发痕迹；
+      // 深层的 node_modules / .git 才是「把依赖塞进分发件」的真问题 —— 照拦。
+      if ((ent.name === '.git' || ent.name === 'node_modules') && rel === ent.name) continue
       if (ent.name === 'node_modules' || ent.name === '.git' || ent.name === '_tmp') {
         hits.push({ rel, rule: '不该出现的目录', match: ent.name, hint: '依赖、git 元数据、临时目录不进分发件' })
         continue
