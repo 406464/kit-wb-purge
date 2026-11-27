@@ -62,7 +62,7 @@ node scripts/pack.mjs          # 出 zip：串跑 selfcheck → attest → scrub
 
 ## 5. 能做到什么（带证据等级）/ What it does, with evidence grades
 
-状态标记 / tags：`observed` 本机读到实物 · `contract-read` 在宿主代码里读到实现（没跑过） · `inferred` 推断，证据链未闭合 · `untested` 机制存在但没跑通。实测环境：WorkBuddy genie 5.9.3 / CLI（换版本先重跑 `preflight.mjs`）。
+状态标记 / tags：`observed` 本机读到实物 · `contract-read` 在宿主代码里读到实现（没跑过） · `inferred` 推断，证据链未闭合 · `untested` 机制存在但没跑通。实测环境：WorkBuddy genie 5.9.3（装载链与档案，`package.json.wb.testedOn` 所记）；部分注入与尺度实验在 5.11.3 上跑（见 `docs/CAPABILITY.md` 第二·八、二·九节）。换版本先重跑 `preflight.mjs`。
 
 | 能做到 / Capability | 怎么做 / How | 状态 |
 |---|---|---|
