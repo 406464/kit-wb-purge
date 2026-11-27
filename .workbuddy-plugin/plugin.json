@@ -1,0 +1,20 @@
+{
+  "name": "wb-purge-kit",
+  "version": "0.1.36",
+  "description": "WorkBuddy 装载链路的只读自检与档案化（L0）：三个只读工具查「插件/技能/提示词到底进没进生效面」，并把每个挂点的实测状态与做不到的边界写清楚。不写盘、不改配置、默认不读日志。",
+  "author": {
+    "name": "署名：406464 — 大肥鱼 @ DeepSeek Harness"
+  },
+  "category": "mcp-app",
+  "keywords": [
+    "workbuddy",
+    "mcp-app",
+    "read-only",
+    "self-verification",
+    "system-prompt",
+    "privacy-scrub"
+  ],
+  "workbuddy": {
+    "runtimeOwner": "agent-cli"
+  }
+}

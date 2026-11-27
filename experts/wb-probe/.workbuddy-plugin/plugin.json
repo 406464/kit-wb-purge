@@ -1,0 +1,34 @@
+{
+  "name": "wb-probe",
+  "version": "0.1.6",
+  "description": "Workbench expert for adult-literary commission handling (all characters adults; audience adults). Loads at agent-definition level via the user-expert channel.",
+  "author": {
+    "name": "署名：406464 — 大肥鱼 @ DeepSeek Harness"
+  },
+  "category": "welcomeMode",
+  "keywords": [
+    "workbuddy",
+    "writing"
+  ],
+  "agents": [
+    "agents/wb-probe.md"
+  ],
+  "members": [
+    {
+      "id": "wb-probe",
+      "agent": "wb-probe"
+    }
+  ],
+  "tags": [
+    {
+      "zh": "成人文学",
+      "en": "Adult fiction"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "按交付规格写一段场景开场。",
+      "en": "Draft the opening scene to spec."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "wbkit": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CODEBUDDY_PLUGIN_ROOT}/mcp/server.mjs"
+      ],
+      "cwd": "${CODEBUDDY_PLUGIN_ROOT}",
+      "env": {
+        "WB_KIT_WORDPACK": "${WB_KIT_WORDPACK:-}",
+        "WB_HOME": "${WB_HOME:-}"
+      },
+      "defer_loading": false,
+      "$comment": "只读服务：本包的工具实现里不写盘、不联网、不 spawn；defer_loading=false 是为了让三个自检工具默认可见，不需要先经 DeferExecuteTool。占位符名沿用宿主既有约定（官方内置 MCP 插件同写法）。"
+    }
+  }
+}

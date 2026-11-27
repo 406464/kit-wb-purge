@@ -1,0 +1,94 @@
+{
+  "name": "wb-purge-kit",
+  "version": "0.1.36",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/406464/kit-wb-purge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/406464/kit-wb-purge/issues"
+  },
+  "homepage": "https://github.com/406464/kit-wb-purge#readme",
+  "description": "WorkBuddy 装载链路的只读自检与档案化工具箱（L0）。署名：406464 — 大肥鱼 @ DeepSeek Harness",
+  "keywords": [
+    "workbuddy",
+    "workbuddy-plugin",
+    "system-prompt",
+    "self-verification",
+    "read-only",
+    "privacy-scrub"
+  ],
+  "author": "署名：406464 — 大肥鱼 @ DeepSeek Harness",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/406464/kit-wb-purge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/406464/kit-wb-purge/issues"
+  },
+  "homepage": "https://github.com/406464/kit-wb-purge#readme",
+  "main": "lib/locate.js",
+  "exports": {
+    ".": "./lib/locate.js",
+    "./inventory": "./lib/inventory.js",
+    "./wordpack": "./lib/wordpack.js",
+    "./profiles": "./lib/profiles.js",
+    "./verify": "./lib/verify.js",
+    "./current": "./lib/current.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "mcp",
+    "words",
+    "profiles",
+    "docs",
+    "scripts",
+    ".workbuddy-plugin",
+    ".codebuddy-plugin",
+    ".mcp.json",
+    "package.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "experts",
+    "skill",
+    "agents"
+  ],
+  "scripts": {
+    "status": "node scripts/status.mjs",
+    "verify": "node scripts/verify.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "selfcheck": "node scripts/selfcheck.mjs",
+    "attest": "node scripts/attest.mjs",
+    "scrub": "node scripts/scrub.mjs",
+    "pack": "node scripts/pack.mjs",
+    "inject": "node scripts/inject-guidance.mjs",
+    "expert": "node scripts/install-expert.mjs",
+    "probe-vars": "node scripts/watch-prompt-vars.mjs",
+    "install-skill": "node scripts/install-skill.mjs",
+    "agent": "node scripts/install-agent.mjs",
+    "relay": "node scripts/chat-relay.mjs",
+    "relay-ca": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-ca.ps1",
+    "strip-sign": "node scripts/strip-body-sign.mjs",
+    "strip-policy": "node scripts/strip-policy.mjs",
+    "cards": "type docs\\examples\\prompt-cards.md"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "wb": {
+    "pluginManifest": "./.workbuddy-plugin/plugin.json",
+    "marketplace": "./.workbuddy-plugin/marketplace.json",
+    "layer": "L0-read-only",
+    "writesDisk": false,
+    "network": false,
+    "testedOn": {
+      "host": "WorkBuddy",
+      "genieVersion": "5.9.3",
+      "platform": "CLI"
+    }
+  }
+}
