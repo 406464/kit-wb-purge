@@ -10,7 +10,7 @@
     "url": "https://github.com/406464/kit-wb-purge/issues"
   },
   "homepage": "https://github.com/406464/kit-wb-purge#readme",
-  "description": "WorkBuddy 装载链路的只读自检与档案化工具箱（L0）",
+  "description": "Read-only loading-chain self-verification and inventory kit for WorkBuddy: four assertions (loaded / injected / profile match / baseline), evidence grades, privacy gate. 运行期零写入零联网。",
   "keywords": [
     "workbuddy",
     "workbuddy-plugin",
