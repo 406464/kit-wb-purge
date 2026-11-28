@@ -35,7 +35,7 @@ const zip = path.join(outDir, `${pkg.name}-${pkg.version}.zip`)
 fs.rmSync(zip, { force: true })
 
 // 根级元数据无条件带上：files 数组漏写一项就会出「装了但跑不起来」的件
-const MUST = ['package.json', 'README.md', 'LICENSE', 'NOTICE', '.mcp.json']
+const MUST = ['package.json', 'README.md', 'README.zh.md', 'LICENSE', 'NOTICE', '.mcp.json']
 const include = [...new Set([...(pkg.files ?? []), ...MUST])].filter((f) => fs.existsSync(path.join(ROOT, f)))
 const tmpStage = path.join(outDir, '_stage', pkg.name)
 fs.rmSync(path.join(outDir, '_stage'), { recursive: true, force: true })

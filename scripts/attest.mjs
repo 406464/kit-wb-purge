@@ -117,7 +117,7 @@ for (const p of walk(ROOT)) {
 
   // 4) 介绍与文档不留署名：README.md / docs/*.md 里出现署名 → 摘掉；盖章模式下同时清掉孤立分隔线
   //    （署名只留 LICENSE、NOTICE、package.json author、源码文件头、profiles._signature）
-  const INTRO_MD = rel === 'README.md' || rel.startsWith('docs/')
+  const INTRO_MD = /^README.*\.md$/.test(rel) || rel.startsWith('docs/')
   if (DOC_EXT.has(ext) && INTRO_MD && text.includes(SIGN_TEXT)) {
     if (check) problems.push([rel, 'signature-in-intro', '介绍/文档里出现署名：按规则不留，先跑 node scripts/attest.mjs 摘掉'])
     text = text
