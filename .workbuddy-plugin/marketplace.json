@@ -5,7 +5,7 @@
     "name": "署名：406464 — 大肥鱼 @ DeepSeek Harness"
   },
   "metadata": {
-    "version": "0.1.37",
+    "version": "0.1.38",
     "phase": "read-only-diagnostics"
   },
   "plugins": [
@@ -14,9 +14,9 @@
       "description": "WorkBuddy 装载链路只读自检：status / verify（四断言）/ profiles（杠杆与档案）。不写盘、不联网、默认不读日志。",
       "source": ".",
       "category": "mcp-app",
-      "version": "0.1.37"
+      "version": "0.1.38"
     }
   ],
   "$note": "owner.email 未填：本机没有可公开的作者邮箱，且实测官方清单里 email 是 WorkBuddy 自己的地址。第三方市场是否强制要求 email 属未实测项，见 docs/CAPABILITY.md。",
-  "version": "0.1.37"
+  "version": "0.1.38"
 }
